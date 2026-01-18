@@ -1,0 +1,56 @@
+# Algorithm Configurations for OceanRL Scientific Evaluation
+# Based on Stable-Baselines3 recommended defaults for continuous control
+
+# Common Training Parameters
+training:
+  total_timesteps: 1000000    # 1M steps for full convergence
+  eval_freq: 20000            # Evaluate every 20k steps
+  n_eval_episodes: 10         # 10 episodes for robust stats
+  save_freq: 100000           # Save checkpoints every 100k
+  log_interval: 10
+
+logging:
+  tensorboard_log: "results/baselines/logs"
+  verbose: 1
+
+model:
+  save_path: "results/baselines/models"
+
+# --- Algorithms ---
+
+sac:
+  algorithm: SAC
+  learning_rate: 3e-4
+  buffer_size: 1000000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: "auto"
+  learning_starts: 10000      # More warmup for stability
+
+ppo:
+  algorithm: PPO
+  learning_rate: 3e-4
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01              # Slight entropy for exploration
+
+td3:
+  algorithm: TD3
+  learning_rate: 1e-3
+  buffer_size: 1000000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 1
+  gradient_steps: 1
+  learning_starts: 10000
+  policy_delay: 2
+  target_policy_noise: 0.2
+  target_noise_clip: 0.5

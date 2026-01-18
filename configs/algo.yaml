@@ -1,0 +1,88 @@
+# Algorithm and Training Configuration
+
+# Training parameters
+training:
+  total_timesteps: 100000
+  eval_freq: 10000
+  n_eval_episodes: 5
+  save_freq: 20000
+  log_interval: 4
+
+# Algorithm selection (SAC, PPO, TD3, DQN)
+algorithm: SAC
+
+# SAC (Soft Actor-Critic) parameters
+sac:
+  learning_rate: 3e-4
+  buffer_size: 100000
+  learning_starts: 1000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+  target_update_interval: 1
+  target_entropy: auto
+  use_sde: false
+  sde_sample_freq: -1
+  use_sde_at_warmup: false
+
+# PPO (Proximal Policy Optimization) parameters
+ppo:
+  learning_rate: 3e-4
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  use_sde: false
+  sde_sample_freq: -1
+  use_sde_at_warmup: false
+
+# TD3 (Twin Delayed DDPG) parameters
+td3:
+  learning_rate: 1e-3
+  buffer_size: 100000
+  learning_starts: 1000
+  batch_size: 100
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 1
+  gradient_steps: 1
+  policy_delay: 2
+  target_policy_noise: 0.2
+  target_noise_clip: 0.5
+  use_sde: false
+  sde_sample_freq: -1
+  use_sde_at_warmup: false
+
+# DQN (Deep Q-Network) parameters
+dqn:
+  learning_rate: 1e-4
+  buffer_size: 50000
+  learning_starts: 1000
+  batch_size: 32
+  tau: 1.0
+  gamma: 0.99
+  train_freq: 4
+  gradient_steps: 1
+  target_update_interval: 1000
+  exploration_fraction: 0.1
+  exploration_initial_eps: 1.0
+  exploration_final_eps: 0.05
+  max_grad_norm: 10
+
+# Model saving
+model:
+  save_path: "results/models"
+  model_name: "oceanrl"
+  
+# Logging
+logging:
+  tensorboard_log: "results/runs"
+  verbose: 1
